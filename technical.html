@@ -227,34 +227,40 @@
                     </thead>
                     <tbody>
                         <tr>
+                            <td>What Value You Get Back</td>
+                            <td class="highlight-col"><span class="check">✔</span> The value right before the change, for thousands of records in one run</td>
+                            <td>The value from the last backup, often daily</td>
+                            <td>The value right before the change, usually restored by hand or one field at a time</td>
+                        </tr>
+                        <tr>
                             <td>Rollback Precision</td>
                             <td class="highlight-col"><span class="check">✔</span>Single operational layer. Point-in-time rollback at field or record level, without losing valid changes</td>
-                            <td>Imprecise — incidents rarely align with snapshot timing; valid changes after the snapshot are lost, or part of the corrupted state remains</td>
-                            <td>Theoretically any state can be reconstructed, but in practice this requires significant manual effort</td>
+                            <td>Limited by snapshot timing — many tools can restore selected fields, but there is no full history between snapshots. A valid change made after the last snapshot and before the incident isn't in the backup</td>
+                            <td>Precise for a single field, but undoing one bad update across thousands of records usually means rebuilding the old values from the logs</td>
                         </tr>
                         <tr>
                             <td>Storage Volume</td>
                             <td class="highlight-col"><span class="check">✔</span> ~2 KB per record (one log per record, not per change) — storage stays virtually flat regardless of how many changes occur</td>
                             <td>External storage — doesn't burden the org, but stores full state copies rather than just changes</td>
-                            <td>~2 KB per change — storage grows proportionally with every update to a record</td>
+                            <td>~2 KB per change when each change is stored as its own record — storage grows with every update</td>
                         </tr>
                         <tr>
                             <td>Recovery</td>
                             <td class="highlight-col"><span class="check">✔</span> Field, set of fields, single record, file or mass restore — your choice</td>
-                            <td>Restores records and org metadata to their state at the last backup point.</td>
-                            <td>Data is technically available, but rollback often requires significant manual effort. No Salesforce file tracking</td>
+                            <td>Restores records, selected fields and, in many tools, org metadata to their state at a backup point</td>
+                            <td>Data is technically available, but restore is usually manual or one field at a time. Usually no Salesforce file tracking</td>
                         </tr>
                         <tr>
                             <td>Adding New Objects to Tracking</td>
                             <td class="highlight-col"><span class="check">✔</span> No development needed — any object connected in a few clicks via ready-to-use Flow templates</td>
                             <td>No development needed — object is selected via admin UI configuration</td>
-                            <td>Requires writing and integrating an Apex trigger for each new object before it can be tracked</td>
+                            <td>Depends on the solution — custom-built logs usually need an Apex trigger for each new object</td>
                         </tr>
                         <tr>
                             <td>Data Location</td>
                             <td class="highlight-col"><span class="check">✔</span> Native for objects — data stays inside the org. Your own R2 storage for files. UI to work with both</td>
-                            <td>Stored outside the Salesforce org</td>
-                            <td>Native, but as raw logs</td>
+                            <td>Usually stored outside the Salesforce org</td>
+                            <td>Usually native, as a separate history entry for every change</td>
                         </tr>
                     </tbody>
                 </table>
