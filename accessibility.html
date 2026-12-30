@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accessibility Conformance Report of UndoEngine for Salesforce: WCAG 2.1 and WCAG 2.2, Level A and Level AA.">
+    <title>UndoEngine Accessibility Conformance Report</title>
+    <link rel="canonical" href="https://undoengine.com/accessibility">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <style>
+        .report-page a {
+            text-decoration: underline;
+        }
+
+        .report {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .report th,
+        .report td {
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 15px;
+        }
+
+        .report th { font-weight: 600; }
+        .report thead th { background: var(--surface-2); }
+        .report tbody th { width: 30%; }
+        .report td:nth-child(2) { width: 18%; }
+
+        @media (max-width: 768px) {
+            .report-page {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .report,
+            .report tbody,
+            .report tr,
+            .report tbody th,
+            .report td {
+                display: block;
+                width: auto;
+            }
+
+            .report thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
+
+            .report tr {
+                border: 1px solid var(--border);
+                margin-bottom: 12px;
+                padding: 12px 14px;
+            }
+
+            .report tbody th,
+            .report td {
+                border: 0;
+                padding: 2px 0;
+            }
+
+            .report td:nth-child(2) {
+                width: auto;
+                font-weight: 600;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="section dark report-page">
+        <div class="container narrow">
+
+            <h1>UndoEngine Accessibility Conformance Report</h1>
+
+            <p>
+                WCAG Edition, based on VPAT® version 2.5Rev. This is a self-assessment by the publisher of UndoEngine.
+            </p>
+
+            <h2>Product and evaluation</h2>
+            <ul>
+                <li><strong>Product:</strong> UndoEngine for Salesforce (managed package), version 1.76 Beta 14</li>
+                <li><strong>Report date:</strong> December 30, 2026</li>
+                <li><strong>Description:</strong> records field history and files, and restores earlier values and files in Salesforce</li>
+                <li><strong>Contact:</strong> <a href="mailto:support@undoengine.com">support@undoengine.com</a></li>
+                <li><strong>Standards:</strong> <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a> and <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>, Level A and Level AA</li>
+            </ul>
+
+            <h2>Scope</h2>
+            <p>
+                The report covers the pages and components supplied by UndoEngine, displayed in Salesforce Lightning
+                Experience on a computer. Lightning Experience itself (browser tab title, page language, navigation,
+                header) and standard Salesforce components are outside the scope and are described in Salesforce’s own
+                reports. Criteria that depend only on Lightning Experience are marked “Not Applicable”, with an
+                explanation.
+            </p>
+            <p>
+                On Experience Cloud sites, some colors depend on the theme of the site, so contrast there is not covered
+                by this report.
+            </p>
+
+            <h2>Evaluation methods</h2>
+            <ul>
+                <li>Code review of every page</li>
+                <li>Keyboard testing, contrast measurement and text spacing tests in Google Chrome on Windows</li>
+                <li>Layout tests at widths of 320 and 640 CSS pixels</li>
+                <li>Screen reader testing with NVDA 2026.3.3 and Google Chrome: reading, navigation, search, filters and previews. Actions that change data were not run with the screen reader</li>
+            </ul>
+            <p>
+                Part of the testing used a local copy of the pages with sample data. Other browsers and screen readers,
+                such as Firefox, Safari, JAWS and VoiceOver, and the Salesforce mobile app were not tested.
+            </p>
+
+            <h2>Terms</h2>
+            <ul>
+                <li><strong>Supports:</strong> at least one method meets the criterion without known defects, or with equivalent facilitation.</li>
+                <li><strong>Partially Supports:</strong> some functionality does not meet the criterion.</li>
+                <li><strong>Does Not Support:</strong> the majority of functionality does not meet the criterion.</li>
+                <li><strong>Not Applicable:</strong> the criterion is not relevant to the product.</li>
+            </ul>
+
+            <h2 id="level-a">Table 1: Success Criteria, Level A</h2>
+            <table class="report" role="table" aria-labelledby="level-a">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">Criterion</th>
+                        <th role="columnheader" scope="col">Conformance level</th>
+                        <th role="columnheader" scope="col">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.1.1 Non-text Content</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Images, icons and loading indicators have text alternatives.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.2.1 Audio-only and Video-only (Prerecorded)</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No audio or video.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.2.2 Captions (Prerecorded)</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No audio or video.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.2.3 Audio Description or Media Alternative (Prerecorded)</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No audio or video.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.3.1 Info and Relationships</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Section titles are headings, and lists are marked up as lists.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.3.2 Meaningful Sequence</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">The reading order matches the visual order.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.3.3 Sensory Characteristics</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Instructions do not rely only on shape, color or position.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.1 Use of Color</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Color is not the only way to show information. Links inside a text have a contrast of at least 3:1 with it and are underlined on hover.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.2 Audio Control</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No audio.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.1.1 Keyboard</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">All controls work with the keyboard. Long values in Record Restore can be scrolled with the keyboard, and the API names of its fields are shown with the Show Technical Details button. The encryption key field accepts only a pasted key, and pasting works with the keyboard.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.1.2 No Keyboard Trap</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">No traps were found.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.1.4 Character Key Shortcuts</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No single-character shortcuts.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.2.1 Timing Adjustable</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Error messages stay until the user closes them.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.2.2 Pause, Stop, Hide</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Only loading indicators move.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.3.1 Three Flashes or Below Threshold</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">No flashing content.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.1 Bypass Blocks</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">Repeated blocks, such as the navigation, belong to Salesforce Lightning Experience, which provides a “Skip to Main Content” link.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.2 Page Titled</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">The browser tab title is set by Salesforce Lightning Experience, not by UndoEngine. Most UndoEngine tabs show the generic title “Lightning Experience | Salesforce”.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.3 Focus Order</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">The Tab order is logical. After an action, focus stays on the control or moves to the new content. After a valid encryption key is pasted, its field is disabled and loses focus, but the next Tab press goes to the next button.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.4 Link Purpose (In Context)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Links name the record, log or file they open.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.5.1 Pointer Gestures</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">No multipoint or path-based gestures are required.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.5.2 Pointer Cancellation</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Actions run on click, not on press.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.5.3 Label in Name</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Accessible names contain the visible text.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.5.4 Motion Actuation</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No motion input.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.1.1 Language of Page</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">The page language is set by Salesforce Lightning Experience. For the language of UndoEngine texts, see 3.1.2.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.2.1 On Focus</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Focus does not change the context.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.2.2 On Input</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Input does not change the context unexpectedly.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.2.6 Consistent Help (2.2 only)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Help is on the ReadMe tab, which is reached from the same Salesforce navigation on all pages.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.3.1 Error Identification</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">A message names the field and describes the error. The field is marked and gets the focus.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.3.2 Labels or Instructions</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Fields have visible labels.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.3.7 Redundant Entry (2.2 only)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">The new encryption key is pasted back only to confirm that the user has a copy.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">4.1.1 Parsing (2.1 only)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Met by definition for HTML, according to the WCAG 2.1 errata.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">4.1.2 Name, Role, Value</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Controls and lists have names, roles and states.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 id="level-aa">Table 2: Success Criteria, Level AA</h2>
+            <table class="report" role="table" aria-labelledby="level-aa">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">Criterion</th>
+                        <th role="columnheader" scope="col">Conformance level</th>
+                        <th role="columnheader" scope="col">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.2.4 Captions (Live)</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No audio or video.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.2.5 Audio Description (Prerecorded)</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No video.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.3.4 Orientation</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">The pages are not locked to one orientation.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.3.5 Identify Input Purpose</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">No fields collect the user’s own personal information.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.3 Contrast (Minimum)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Measured texts, including placeholders and buttons on hover, have a contrast of at least 4.5:1.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.4 Resize Text</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Content and functions remain available at 200%.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.5 Images of Text</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Only the logo is an image of text.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.10 Reflow</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">No horizontal scrolling at 320 CSS pixels, except for a data table in Security Model, which the criterion allows.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.11 Non-text Contrast</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Selected items and active options are marked with sufficient contrast.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.12 Text Spacing</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">No UndoEngine text is cut off with increased text spacing.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">1.4.13 Content on Hover or Focus</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Help texts are standard Salesforce components. UndoEngine adds no other content of this kind.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.5 Multiple Ways</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">The ways to find a page, such as navigation tabs and the App Launcher, belong to Salesforce Lightning Experience.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.6 Headings and Labels</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Headings and labels describe their topic or purpose.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.7 Focus Visible</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">A visible focus indicator was found on all checked controls.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.4.11 Focus Not Obscured (Minimum) (2.2 only)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Focused controls do not stay hidden under the sticky record header. In Record Manager, the Add Filter form opens over the page and can be closed with Escape without moving the focus.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.5.7 Dragging Movements (2.2 only)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Filter order can also be changed with the Priority field.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">2.5.8 Target Size (Minimum) (2.2 only)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Targets are at least 24 by 24 CSS pixels, have enough space around them or are links inside a text.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.1.2 Language of Parts</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">The text of UndoEngine is marked as English.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.2.3 Consistent Navigation</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">The navigation repeated on all pages belongs to Salesforce Lightning Experience.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.2.4 Consistent Identification</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Controls with the same function have the same name.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.3.3 Error Suggestion</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">When the correction is known, the error message says how to correct the entry.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.3.4 Error Prevention (Legal, Financial, Data)</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Deleting history, logs and file backups asks for confirmation. UNDO in Record Manager also asks for confirmation.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">3.3.8 Accessible Authentication (Minimum) (2.2 only)</th>
+                        <td role="cell">Not Applicable</td>
+                        <td role="cell">UndoEngine has no sign-in of its own.</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">4.1.3 Status Messages</th>
+                        <td role="cell">Supports</td>
+                        <td role="cell">Toast messages are standard Salesforce components. Other changes, such as counts and “No records found”, are announced by screen readers.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Feedback</h2>
+            <p>
+                If something in UndoEngine is hard to use with a keyboard or an assistive technology, write to
+                <a href="mailto:support@undoengine.com">support@undoengine.com</a>.
+            </p>
+
+            <p>VPAT® is a registered trademark of the Information Technology Industry Council (ITI).</p>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+    <script src="main.js"></script>
+</body>
+
+</html>

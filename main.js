@@ -42,6 +42,11 @@ function loadFooter() {
 
 document.addEventListener('DOMContentLoaded', loadFooter);
 
+function toggleHeroAnimation(button) {
+    const paused = document.querySelector('.hero').classList.toggle('paused');
+    button.setAttribute('aria-label', paused ? 'Play the background animation' : 'Pause the background animation');
+}
+
 
 // known issues
 
@@ -108,6 +113,7 @@ function initStorageCalculator() {
         const size = millions * 2; // ~2 KB per tracked record, 1M records ≈ 2 GB
         out.textContent = (Number.isInteger(millions) ? millions : millions.toFixed(1)) + ' million';
         gb.textContent = '≈ ' + (size < 10 ? size.toFixed(1) : Math.round(size)) + ' GB';
+        slider.setAttribute('aria-valuetext', out.textContent + ' records, ' + gb.textContent);
     }
 
     slider.addEventListener('input', update);

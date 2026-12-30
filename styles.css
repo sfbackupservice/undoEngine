@@ -6,6 +6,9 @@
     --text: #e8eaf0;
     --text-muted: #8b93a7;
     --accent: #4c7cf0;
+    --accent-link: #5784f2;   /* text, at least 4.5:1 on every background */
+    --accent-button: #3f6ee3; /* behind white text, at least 4.5:1 */
+    --accent-button-hover: #3563d6;
     --accent-soft: #4c7cf022;
     --accent-2: #f0a34c;
     --success: #4cdb8f;
@@ -54,7 +57,7 @@ h2 {
 }
 
 a {
-    color: var(--accent);
+    color: var(--accent-link);
     text-decoration: none;
     font-weight: 500;
 }
@@ -62,12 +65,36 @@ a {
 a:hover { text-decoration: underline; }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+[tabindex="0"]:focus-visible {
     outline: 2px solid var(--accent-2);
     outline-offset: 2px;
 }
 
 .allow-select { user-select: text; }
+
+/* links inside a sentence differ from the text not only by color */
+.text-link { text-decoration: underline; }
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.skip-link:focus { top: 12px; }
+
+/* the anchor of the skip link is not a control */
+main:focus { outline: none; }
+
+/* the fixed buttons of technical.html do not cover the focused control */
+html:has(.sticky-actions) { scroll-padding-bottom: 90px; }
 
 .container {
     width: 92%;
@@ -325,13 +352,13 @@ button:focus-visible {
 }
 
 .primary-btn {
-    background: var(--accent);
+    background: var(--accent-button);
     color: #fff;
     box-shadow: 0 4px 16px #4c7cf03a;
 }
 
 .primary-btn:hover {
-    background: #6a95ff;
+    background: var(--accent-button-hover);
     color: #fff;
     transform: translateY(-2px);
     text-decoration: none;
@@ -509,6 +536,12 @@ button:focus-visible {
 .highlight-col {
     background: #1a2340;
     color: #fff;
+}
+
+.comparison .row-name {
+    background: none;
+    font-family: inherit;
+    font-weight: 400;
 }
 
 .comparison th.highlight-col { color: var(--accent-2); }
